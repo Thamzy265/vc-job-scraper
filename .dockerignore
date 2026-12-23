@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+.pytest_cache
+output
+state
+docs
+tests
+README.md
+.old-profile-words.txt
+.claude

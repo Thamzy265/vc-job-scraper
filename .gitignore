@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+.venv/
+output/
+state/
+# Also ignored on their own, in case state/ is ever un-ignored:
+state/*.tmp
+state/*.damaged
+qa-artifacts/
+requirements-lock.txt.tmp
+config.local.yaml
+companies.local.yaml
+
+# Local list of old personal profile words (D9): never commit
+.old-profile-words.txt
+# Local assistant folder (can hold old-history checkouts)
+.claude/

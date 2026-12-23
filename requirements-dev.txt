@@ -1,0 +1,3 @@
+# Everything needed to run the tests. The scan itself uses requirements.txt / requirements-lock.txt.
+-r requirements.txt
+pytest>=8.0

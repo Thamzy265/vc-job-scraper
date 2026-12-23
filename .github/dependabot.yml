@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  # Reads every .txt requirements file in "/": requirements.txt, requirements-dev.txt and the
+  # hashed requirements-lock.txt (which is why that file ends in .txt). For a hashed pin
+  # Dependabot is documented to fetch new hashes from the package index when it bumps a version.
+  # A bump of one pin is not re-resolved, and no check runs on the pull request. So all pip
+  # updates land in one pull request, and before you merge it: check out its branch, run
+  # `python3.12 scripts/lock.py`, commit any change, then check that
+  # `pip install --require-hashes -r requirements-lock.txt` works in a fresh virtual environment.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      pip-updates:
+        patterns:
+          - "*"
+  # Watches the base image in the Dockerfile.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # The lock file is resolved for Python 3.12, so only patch bumps of the base image are proposed.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

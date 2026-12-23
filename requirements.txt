@@ -1,0 +1,6 @@
+# The minimums are the versions in requirements-lock.txt, so that running
+# "pip install -r requirements.txt" again also updates an existing install that
+# still has an older version with a known weakness.
+requests>=2.34.2
+PyYAML>=6.0.5
+urllib3>=2.8.1

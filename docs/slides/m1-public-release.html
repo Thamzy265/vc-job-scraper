@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milestone 1: Safe to publish</title>
+<!--
+  Deck template: one self-contained file. No external scripts, fonts or trackers.
+  Each <section class="slide"> is one slide. Keys: → ↓ Space PageDown = next; ← ↑ PageUp = back;
+  Home/End = first/last. URL hash (#3) links to a slide. Print (Cmd/Ctrl+P) gives one slide per page.
+-->
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #ffffff; --text: #1d1d1b; --muted: #5f5e58;
+    --line: #dedcd3; --accent: #c2512f; --accent-soft: #f6e3dc;
+    --ok: #2f7a4f; --ok-soft: #dcefe3; --warn: #9a6a00; --warn-soft: #f7ecd2;
+    --no: #a33a3a; --no-soft: #f6dcdc;
+    --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --surface: #201f1c; --text: #ecebe6; --muted: #a8a69e;
+      --line: #36352f; --accent: #e8805f; --accent-soft: #3a2620;
+      --ok: #6cc290; --ok-soft: #1d3326; --warn: #e0b04d; --warn-soft: #3a3020;
+      --no: #e57f7f; --no-soft: #3d2222;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161614; --surface: #201f1c; --text: #ecebe6; --muted: #a8a69e;
+    --line: #36352f; --accent: #e8805f; --accent-soft: #3a2620;
+    --ok: #6cc290; --ok-soft: #1d3326; --warn: #e0b04d; --warn-soft: #3a3020;
+    --no: #e57f7f; --no-soft: #3d2222;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.45; }
+
+  .slide { display: none; min-height: 100vh; padding: clamp(24px, 6vh, 64px) clamp(16px, 7vw, 96px) 88px; flex-direction: column; justify-content: center; }
+  .slide.active { display: flex; }
+  .slide > .inner { width: 100%; max-width: 1080px; margin: 0 auto; }
+
+  .kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+  h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(26px, 4vw, 40px); line-height: 1.12; margin: 0 0 22px; letter-spacing: -0.01em; }
+  h3 { font-size: 17px; margin: 0 0 8px; }
+  p, li { font-size: clamp(16px, 1.6vw, 20px); }
+  p.lead { font-size: clamp(18px, 2.1vw, 24px); color: var(--muted); max-width: 46ch; }
+  ul { margin: 0; padding-left: 1.2em; } li { margin: 6px 0; }
+  .small { font-size: 14px; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .9em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
+
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card p, .card li { font-size: 16px; margin: 4px 0; }
+  .card.ok { background: var(--ok-soft); border-color: transparent; }
+  .card.warn { background: var(--warn-soft); border-color: transparent; }
+  .card.no { background: var(--no-soft); border-color: transparent; }
+  .card.accent { background: var(--accent-soft); border-color: transparent; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-right: 6px; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 14px; }
+  .flow .step { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 16px; }
+  .flow .step b { color: var(--accent); }
+  .flow .arrow { color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--bg); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .bar button { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; min-width: 44px; min-height: 36px; }
+  .bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .bar .title { margin-right: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--accent); transition: width .2s ease; }
+
+  @media print {
+    .bar, .progress { display: none; }
+    .slide { display: flex !important; min-height: 0; height: 100vh; page-break-after: always; break-after: page; padding: 40px 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .progress { transition: none; } }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<main id="deck">
+
+<section class="slide" aria-label="Title">
+  <div class="inner">
+    <p class="kicker">vc-job-scraper · Milestone 1 · 2026-12-06</p>
+    <h1>Safe to publish</h1>
+    <p class="lead">Six small changes so anyone can fork the tool, keep their search private, and trust what the report shows.</p>
+    <p class="small">Use the arrow keys to move between slides · Print to save as PDF</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Problem and users">
+  <div class="inner">
+    <p class="kicker">Problem and users</p>
+    <h2>The tool works for one person, not yet for strangers</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Who</h3><p>Developers who find the public repository and want it for their own job search.</p></div>
+      <div class="card"><h3>The job they are doing</h3><p>Fork it, list their positions and companies, and get a daily report on their own machine or on GitHub.</p></div>
+      <div class="card warn"><h3>Today's pain</h3><p>No licence, so reuse is not allowed. The daily run would publish the owner's results. Ten companies show "found" with 0 roles. A failed run loses the "new" flags.</p></div>
+      <div class="card ok"><h3>Success measure</h3><p>A fresh fork runs first time with no edits to tracked files, and 0 companies are reported "found" on an empty board.</p></div>
+    </div>
+    <p class="small">Source: the project check and live scan of 43 companies on 2026-12-06 (docs/status.md).</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Scope for this phase">
+  <div class="inner">
+    <p class="kicker">Scope for this phase</p>
+    <h2>Six items now; wider reach waits</h2>
+    <div class="grid g2">
+      <div class="card ok"><h3>In this phase</h3><ul><li>Licence file</li><li>Daily run on GitHub is opt-in</li><li>Private settings that survive updates</li><li>Empty job boards are not a match</li><li>Report links are web links only</li><li>"Seen" history saved after the reports</li></ul></div>
+      <div class="card warn"><h3>Deferred</h3><ul><li>Milestone 2: other currencies and countries, board ownership check, more job systems</li><li>Milestone 3: notifications, test workflow, compose file</li><li>Later: prune the "seen" history, trigger: <code>seen.json</code> &gt; 1 MB</li></ul></div>
+    </div>
+    <p class="small">The "Data and privacy" slide is removed: the tool reads public job adverts only and stores no personal data. Every item is small; this deck exists because it is a new milestone plan.</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Options">
+  <div class="inner">
+    <p class="kicker">Options</p>
+    <h2>Two ways to keep private settings</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Option A: optional private override</h3><ul><li>The shipped files stay as working defaults. If <code>config.local.yaml</code> or <code>companies.local.yaml</code> exists, it is used instead.</li><li>Private files are never committed, so updates never clash.</li><li>GitHub users edit the shipped files in their fork, as today.</li><li>Effort: low. Nothing changes for current users.</li></ul></div>
+      <div class="card"><h3>Option B: example files to copy</h3><ul><li>Ship <code>config.example.yaml</code>; every user copies it before the first run.</li><li>A common pattern, easy to explain.</li><li>The first run fails until the copy is made, and GitHub users must un-ignore their settings to commit them.</li><li>Effort: low to medium. Changes the first-run steps and the workflow.</li></ul></div>
+    </div>
+    <div class="card accent" style="margin-top:14px"><h3>Recommendation</h3><p>Option A, because the tool still runs straight after cloning and both hosting choices keep working.</p></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Security">
+  <div class="inner">
+    <p class="kicker">Security</p>
+    <h2>What could go wrong, and what stops it</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Trust boundaries</h3><ul><li>Job-board replies are written by third parties.</li><li>On GitHub, the workflow can write to the repository.</li></ul></div>
+      <div class="card no"><h3>Abuse cases</h3><ul><li>A job advert with a script link ends up in a report published on GitHub Pages.</li><li>A fork starts committing daily results the owner did not expect.</li></ul></div>
+      <div class="card ok"><h3>Mitigations</h3><ul><li>All text is already escaped; M1-5 drops any link that is not a web link.</li><li>M1-2 keeps the daily run off until the owner turns it on.</li><li>No secrets in the code; the workflow uses only the built-in token.</li></ul></div>
+    </div>
+    <p class="small">Evidence: secret scan of all files on 2026-12-06 found none.</p>
+  </div>
+</section>
+
+<section class="slide" aria-label="Risks">
+  <div class="inner">
+    <p class="kicker">Risks</p>
+    <h2>The main risks</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Earlier changes (crash fix, positions, Docker) were never reviewed</td><td>A fault ships in the first public version</td><td>Decision 5: put them through reviewer and QA first</td></tr>
+        <tr><td>Skipping empty boards hides a real company that has no openings today</td><td>It is listed as "not found" until it posts a role</td><td>Pinned companies are always accepted; the README explains pinning</td></tr>
+        <tr><td>Commits carry a personal email address</td><td>The address is public for good</td><td>Decision 2, before the first commit</td></tr>
+        <tr><td>Job-board services change their replies</td><td>A company silently returns nothing</td><td>Tests per service; the run lists every company it could not read</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Plan and how you'll check it">
+  <div class="inner">
+    <p class="kicker">Plan and how you'll check it</p>
+    <h2>One item at a time, through every gate</h2>
+    <div class="flow">
+      <span class="step"><b>1</b> Developer builds, test first</span><span class="arrow">→</span>
+      <span class="step"><b>2</b> Tester tries to break it</span><span class="arrow">→</span>
+      <span class="step"><b>3</b> Reviewer checks code and security</span><span class="arrow">→</span>
+      <span class="step"><b>4</b> QA runs a real scan</span><span class="arrow">→</span>
+      <span class="step"><b>5</b> You approve the merge</span>
+    </div>
+    <div class="card accent"><h3>How we will check it</h3><ul><li>Automated tests for each item, run with <code>python -m pytest -q</code>.</li><li>QA runs a real scan and the Docker image, with screenshots of the report in <code>docs/qa/M1/screens/</code>.</li><li>What only you can check: on GitHub, that the daily run stays off until you set the <code>DAILY_SCAN</code> variable, and that Pages shows the report.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Decisions needed">
+  <div class="inner">
+    <p class="kicker">Decisions needed</p>
+    <h2>6 decisions for you</h2>
+    <div class="grid g3">
+      <div class="card warn"><h3>1. Licence and holder name</h3><p>Options: MIT or Apache-2.0</p><p><b>Recommendation:</b> MIT, because it is the shortest and most widely understood.</p></div>
+      <div class="card warn"><h3>2. Commit identity</h3><p>Options: a GitHub noreply address for this project only, or your current personal address</p><p><b>Recommendation:</b> noreply, because a published address cannot be taken back.</p></div>
+      <div class="card warn"><h3>3. Settings layout</h3><p>Options: A (private override) or B (example files)</p><p><b>Recommendation:</b> A, because the tool runs straight after cloning.</p></div>
+      <div class="card warn"><h3>4. Team files in the public repository</h3><p>Options: publish the plan, status log and slides, or keep them out</p><p><b>Recommendation:</b> publish, because a visible plan helps contributors. Your quoted decisions would be public too.</p></div>
+      <div class="card warn"><h3>5. Earlier, unreviewed changes</h3><p>Options: run reviewer and QA on them first, or accept the risk</p><p><b>Recommendation:</b> run the gates, because this is the code strangers will run.</p></div>
+      <div class="card warn"><h3>6. Approve this plan</h3><p>Options: approve, or change the scope</p><p><b>Recommendation:</b> approve; the six items are the minimum for a safe public release.</p></div>
+    </div>
+    <p class="small">Assumed yes unless you say otherwise: the phase is MVP, and nothing is pushed or published without your approval at the time.</p>
+  </div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="Slide controls">
+  <span class="title" id="title">my-tech-team</span>
+  <span id="count" aria-live="polite"></span>
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+  <button type="button" id="theme" aria-label="Switch light or dark theme">◐</button>
+</nav>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  function fromHash() {
+    var n = parseInt(location.hash.slice(1), 10);
+    return isNaN(n) ? 0 : Math.min(Math.max(n - 1, 0), slides.length - 1);
+  }
+  function show(n) {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    document.getElementById('count').textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((i + 1) / slides.length * 100) + '%';
+    document.getElementById('title').textContent = slides[i].getAttribute('aria-label') || document.title;
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(e.key) >= 0) { e.preventDefault(); show(i + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) >= 0) { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+  });
+  document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+  document.getElementById('theme').addEventListener('click', function () {
+    var root = document.documentElement;
+    var dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+  window.addEventListener('hashchange', function () { show(fromHash()); });
+  show(fromHash());
+})();
+</script>
+</body>
+</html>
