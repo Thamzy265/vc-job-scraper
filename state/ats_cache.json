@@ -1,0 +1,54 @@
+{
+  "Deliveroo": {
+    "ats": "greenhouse",
+    "slug": "deliveroo"
+  },
+  "Figma": {
+    "ats": "greenhouse",
+    "slug": "figma"
+  },
+  "GoCardless": {
+    "ats": "greenhouse",
+    "slug": "gocardless"
+  },
+  "Intercom": {
+    "ats": "greenhouse",
+    "slug": "intercom"
+  },
+  "Monzo": {
+    "ats": "greenhouse",
+    "slug": "monzo"
+  },
+  "Notion": {
+    "ats": "ashby",
+    "slug": "notion"
+  },
+  "Paddle": {
+    "ats": "ashby",
+    "slug": "paddle"
+  },
+  "Stripe": {
+    "ats": "greenhouse",
+    "slug": "stripe"
+  },
+  "Synthesia": {
+    "ats": "ashby",
+    "slug": "synthesia"
+  },
+  "Tide": {
+    "ats": "greenhouse",
+    "slug": "tide"
+  },
+  "TrueLayer": {
+    "ats": "ashby",
+    "slug": "truelayer"
+  },
+  "Wayve": {
+    "ats": "ashby",
+    "slug": "wayve"
+  },
+  "Wise": {
+    "ats": "greenhouse",
+    "slug": "wise"
+  }
+}
